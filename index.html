@@ -47,7 +47,7 @@
 </style>
 </head>
 <body>
-<audio id="bgMusic" loop>
+<audio id="bgMusic" loop preload="auto">
   <source src="birthday.mp3" type="audio/mpeg">
 </audio>
 <button id="musicBtn" class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
@@ -109,7 +109,10 @@
 <script>
 let isPlaying=false;
 function toggleMusic(){let m=document.getElementById('bgMusic');let b=document.getElementById('musicBtn');if(isPlaying){m.pause();b.innerText='🎵 Play Music';isPlaying=false}else{m.play();b.innerText='⏸️ Pause Music';isPlaying=true;}}
-function goPage(n){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('p'+n).style.display=n==1?'flex':'block';if(n==2){celebrate();let m=document.getElementById('bgMusic');m.play().then(()=>{isPlaying=true;document.getElementById('musicBtn').innerText='⏸️ Pause Music';}).catch(()=>{});}}
+function playMusicNow(){let m=document.getElementById('bgMusic');if(!isPlaying){m.play().then(()=>{isPlaying=true;document.getElementById('musicBtn').innerText='⏸️ Pause Music';}).catch(()=>{});}}
+document.addEventListener('click', playMusicNow);
+document.addEventListener('touchstart', playMusicNow);
+function goPage(n){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('p'+n).style.display=n==1?'flex':'block';if(n==2){celebrate();playMusicNow();}}
 function blow(){document.getElementById('flame').classList.add('off');document.getElementById('smoke').style.display='block';document.getElementById('blowText').innerText='You did it! ✨ Your wish is granted!';document.getElementById('wish').classList.add('show');document.getElementById('afterBlow').style.display='block';celebrate();setTimeout(()=>document.getElementById('smoke').style.display='none',2000);}
 function showSection(id){document.getElementById(id).classList.add('show');document.getElementById(id).scrollIntoView({behavior:'smooth'});}
 function hideSection(id){document.getElementById(id).classList.remove('show')}
