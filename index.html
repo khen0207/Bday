@@ -33,6 +33,7 @@
   .btn{background:white;color:#1a4bff;border:none;padding:13px 24px;border-radius:50px;font-weight:bold;font-size:16px;cursor:pointer;margin:8px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
   .btn.pink{background:#ff5e7a;color:white}
   .btn.outline{background:transparent;color:white;border:2px solid white}
+  .music-btn{position:fixed;top:12px;right:12px;z-index:999;background:white;border:none;padding:10px 14px;border-radius:50px;font-size:14px;font-weight:bold;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.2)}
   .section{display:none;max-width:560px;margin:20px auto;background:white;color:#333;border-radius:22px;padding:20px;text-align:left}
   .section.show{display:block}
   .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
@@ -46,6 +47,10 @@
 </style>
 </head>
 <body>
+<audio id="bgMusic" loop>
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
 
 <div id="p1" class="page active" style="display:flex" onclick="goPage(2)">
   <h1>hi Angela!</h1>
@@ -53,7 +58,6 @@
   <p>got a mail for you &lt;3</p>
   <p class="hint">👆 pindutin mo yung envelope</p>
 </div>
-
 <div id="p2" class="page">
   <h2>happiest birthday Angela! 🎉</h2>
   <p class="sub">make a wish and blow the candle</p>
@@ -73,7 +77,6 @@
     <button class="btn pink" onclick="showSection('memories')">📸 Our Memories</button>
     <button class="btn" onclick="showSection('message')">💌 My Message For You</button>
   </div>
-
   <div id="memories" class="section">
     <h3 style="font-family:'Caveat',cursive;font-size:30px;text-align:center">Our Memories 📸</h3>
     <p style="text-align:center;font-size:15px;opacity:.7">Every moment with you is my favorite.</p>
@@ -81,13 +84,12 @@
       <img src="pic1.jpg" alt="Us 1">
       <img src="pic2.jpg" alt="Us 2">
       <img src="pic3.jpg" alt="Us 3">
-      <img src="pic4.jpg" alt="Us 4">
+      <img src="pic4.jfif" alt="Us 4">
       <video class="full" controls src="our-video.mp4" playsinline></video>
     </div>
     <p style="text-align:center;margin-top:12px">I miss us. I miss you. 🥺</p>
     <div style="text-align:center"><button class="close" onclick="hideSection('memories')">Close</button></div>
   </div>
-
   <div id="message" class="section">
     <h3 style="font-family:'Caveat',cursive;font-size:30px;text-align:center">For Angela 💌</h3>
     <div class="letter" style="margin-top:12px">
@@ -104,9 +106,10 @@
   </div>
   <div style="margin-top:15px"><button class="btn outline" onclick="goPage(1)">← back to envelope</button></div>
 </div>
-
 <script>
-function goPage(n){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('p'+n).style.display=n==1?'flex':'block';if(n==2) celebrate();}
+let isPlaying=false;
+function toggleMusic(){let m=document.getElementById('bgMusic');let b=document.getElementById('musicBtn');if(isPlaying){m.pause();b.innerText='🎵 Play Music';isPlaying=false}else{m.play();b.innerText='⏸️ Pause Music';isPlaying=true;}}
+function goPage(n){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('p'+n).style.display=n==1?'flex':'block';if(n==2){celebrate();let m=document.getElementById('bgMusic');m.play().then(()=>{isPlaying=true;document.getElementById('musicBtn').innerText='⏸️ Pause Music';}).catch(()=>{});}}
 function blow(){document.getElementById('flame').classList.add('off');document.getElementById('smoke').style.display='block';document.getElementById('blowText').innerText='You did it! ✨ Your wish is granted!';document.getElementById('wish').classList.add('show');document.getElementById('afterBlow').style.display='block';celebrate();setTimeout(()=>document.getElementById('smoke').style.display='none',2000);}
 function showSection(id){document.getElementById(id).classList.add('show');document.getElementById(id).scrollIntoView({behavior:'smooth'});}
 function hideSection(id){document.getElementById(id).classList.remove('show')}
