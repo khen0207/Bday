@@ -10,8 +10,6 @@
   body{font-family:'Quicksand',sans-serif;background:#fff;overflow-x:hidden}
   .page{display:none;min-height:100vh;padding:28px 18px 80px;text-align:center;position:relative;overflow:hidden}
   .page.active{display:block}
-
-  /* ===== PAGE 1 - ENVELOPE ===== */
   #p1{background:linear-gradient(180deg,#ffdde1 0%,#fff1f2 40%,#ffffff 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}
   #p1 h1{font-family:'Playfair Display',serif;font-size:48px;color:#ff4d6d;line-height:1.1}
   #p1 h1 span{display:block;font-size:22px;font-family:'Quicksand',sans-serif;color:#ff8fa3;letter-spacing:3px;margin-top:6px;text-transform:uppercase}
@@ -22,8 +20,6 @@
   .hint{font-size:14px!important;opacity:.6;margin-top:10px}
   .heart{position:absolute;font-size:22px;animation:floatY 4s infinite ease-in-out;opacity:.7}
   @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
-
-  /* ===== PAGE 2 - BIRTHDAY ===== */
   #p2{background:linear-gradient(180deg,#ff4d6d 0%,#ff758f 35%,#ffb3c1 70%,#fff0f3 100%);color:white}
   #p2 h2{font-family:'Playfair Display',serif;font-size:44px;line-height:1.05;text-shadow:0 4px 20px rgba(0,0,0,.2)}
   #p2 .sub{font-size:19px;opacity:.95;margin-top:6px}
@@ -63,7 +59,6 @@
 <audio id="bgMusic" loop preload="auto"><source src="birthday.mp3" type="audio/mpeg"></audio>
 <button id="musicBtn" class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
 
-<!-- PAGE 1 -->
 <div id="p1" class="page active" style="display:flex" onclick="goPage(2)">
   <span class="heart" style="top:12%;left:12%">💖</span><span class="heart" style="top:18%;right:14%;animation-delay:.6s">✨</span><span class="heart" style="bottom:20%;left:16%;animation-delay:1s">🎀</span><span class="heart" style="bottom:24%;right:12%;animation-delay:.3s">💕</span>
   <h1>Hi, Angela!<span>A Special Surprise For You</span></h1>
@@ -72,7 +67,6 @@
   <p class="hint">👆 Tap the envelope to open it</p>
 </div>
 
-<!-- PAGE 2 -->
 <div id="p2" class="page">
   <span class="balloon" style="top:8%;left:6%">🎈</span><span class="balloon" style="top:14%;right:8%;animation-delay:.8s">🎈</span>
   <div class="badge">✨ TODAY IS YOUR DAY ✨</div>
@@ -116,14 +110,12 @@
   <div id="message" class="section">
     <h3 style="font-family:'Playfair Display',serif;font-size:30px;text-align:center">For Angela 💌</h3>
     <div class="letter" style="margin-top:12px">
-      <p>Today is all about celebrating you — your kindness, your strength, your growth, and all the little things that make you you.</p>
-      <p>Before anything else, I want to say I'm sorry. I'm sorry for all the mistakes I made, for the times I hurt you, for the words I said that I shouldn't have said, and for the times I failed to understand you. I'm sorry for the pain I caused you, and I truly regret all of it.</p>
+      <p>Happy birthday poooo, thank you for being a part of my life. Even though things didn't work out between us, I will always be grateful for the memories we shared and the lessons I learned from you. You helped me become a better person, and I will always appreciate that.</p>
+      <p>I just want you to be happy. I want you to smile a lot today, celebrate with the people who love you, and feel how special you are. You deserve to be loved, to be cared for, and to be truly happy. Wishing you all the best in life. Stay safe, stay kind, and stay beautiful. Enjoy your day to the fullest.</p>
+      <p>And also I want to say I'm sorry. I'm sorry for all the mistakes I made, for the times I hurt you, for the words I said that I shouldn't have said, and for the times I failed to understand you. I'm sorry for the pain I caused you, and I truly regret all of it. I know sorry can't undo the past, but I want you to know that I mean it from the bottom of my heart.</p>
       <p>You didn't deserve to be hurt. You deserved to be loved, respected, and taken care of, and I'm sorry if I failed to do that.</p>
-      <p>Thank you for being a part of my life. Thank you for your patience, your love, and all the memories we shared. Even though we didn't end up together, I will always be grateful for you.</p>
-      <p>On your birthday, I just wish you nothing but happiness. I hope this new year brings you peace, healing, love, and all the good things you deserve. I hope you smile more, worry less, and feel truly loved.</p>
-      <p>I hope one day you can forgive me, not for me, but for your own peace. And even if we never talk again, I will always wish the best for you.</p>
-      <p>Once again, happy birthday! I hope this day marks the beginning of one of your best years yet. Enjoy your day, you deserve to be celebrated! 🎉</p>
-      <p style="text-align:right">- from someone who still cares</p>
+      <p>Thank you for everything you gave me. Thank you for your patience, your love, and your kindness. Even though we didn't end up together, I will always be grateful for you and for all the memories we shared.</p>
+      <p style="text-align:right;font-weight:700">From: Khen</p>
     </div>
     <div style="text-align:center"><button class="close" onclick="hideSection('message')">Close</button></div>
   </div>
