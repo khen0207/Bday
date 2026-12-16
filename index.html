@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hi Angela! 💌</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Gochi+Hand&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Gochi Hand',cursive;background:#fff}
+  .page{display:none;min-height:100vh;padding:28px 18px 80px;text-align:center}
+  .page.active{display:block}
+  #p1{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}
+  #p1 h1{font-family:'Caveat',cursive;font-size:44px}
+  .envelope{font-size:120px;cursor:pointer;animation:wiggle 1.2s infinite;position:relative}
+  .envelope span{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);font-size:11px;background:white;padding:5px 6px;border:1px solid #000;font-family:'Caveat',cursive;width:62px;line-height:1.1}
+  @keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.05)}}
+  #p1 p{font-size:26px;margin-top:8px}
+  .hint{font-size:14px!important;opacity:.6;font-family:sans-serif}
+  #p2{background:#1a4bff;color:white}
+  #p2 h2{font-family:'Caveat',cursive;font-size:38px}
+  #p2 .sub{font-size:20px;opacity:.9}
+  .cake-area{margin:25px auto 10px;position:relative;width:260px}
+  .candle{width:16px;height:70px;background:repeating-linear-gradient(45deg,#ff4757 0 8px,white 8px 16px);margin:0 auto;border-radius:6px;position:relative;z-index:2}
+  .flame{width:28px;height:42px;background:radial-gradient(circle,#fff 0%,#ffe66d 30%,#ff9f43 65%,#ff6b35 100%);border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;position:absolute;top:-38px;left:50%;transform:translateX(-50%);animation:flick 0.2s infinite alternate;cursor:pointer}
+  @keyframes flick{from{transform:translateX(-50%) scale(1) rotate(-2deg)}to{transform:translateX(-50%) scale(1.1) rotate(2deg)}}
+  .flame.off{display:none}
+  .smoke{display:none;font-size:30px;position:absolute;top:-38px;left:50%;transform:translateX(-50%)}
+  .cake{font-size:110px;line-height:1}
+  .plate{width:240px;height:18px;background:white;border-radius:50%;margin:-8px auto 0;opacity:.9}
+  .wish-box{display:none;background:white;color:#1a4bff;border-radius:20px;padding:20px;max-width:500px;margin:22px auto;line-height:1.6}
+  .wish-box.show{display:block}
+  .btn{background:white;color:#1a4bff;border:none;padding:13px 24px;border-radius:50px;font-weight:bold;font-size:16px;cursor:pointer;margin:8px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+  .btn.pink{background:#ff5e7a;color:white}
+  .btn.outline{background:transparent;color:white;border:2px solid white}
+  .section{display:none;max-width:560px;margin:20px auto;background:white;color:#333;border-radius:22px;padding:20px;text-align:left}
+  .section.show{display:block}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .gallery img,.gallery video{width:100%;height:200px;object-fit:cover;border-radius:14px;background:#eee}
+  .gallery video{height:240px}
+  .gallery .full{grid-column:span 2;height:280px}
+  .letter p{margin-bottom:13px;line-height:1.6;font-size:18px}
+  .close{margin-top:15px;background:#1a4bff;color:white;border:none;padding:10px 18px;border-radius:50px;cursor:pointer}
+  .confetti{position:fixed;top:-10px;width:10px;height:14px;z-index:99;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+
+<div id="p1" class="page active" style="display:flex" onclick="goPage(2)">
+  <h1>hi Angela!</h1>
+  <div class="envelope">✉️<span>you've got a mail!</span></div>
+  <p>got a mail for you &lt;3</p>
+  <p class="hint">👆 pindutin mo yung envelope</p>
+</div>
+
+<div id="p2" class="page">
+  <h2>happiest birthday Angela! 🎉</h2>
+  <p class="sub">make a wish and blow the candle</p>
+  <div class="cake-area">
+    <div class="candle"><div id="flame" class="flame" onclick="blow()"></div><div id="smoke" class="smoke">💨</div></div>
+    <div class="cake">🎂</div>
+    <div class="plate"></div>
+  </div>
+  <p id="blowText" style="font-size:20px">👆 pindutin mo yung apoy para i-blow</p>
+  <button class="btn" onclick="blow()">💨 Blow the Candle</button>
+  <div id="wish" class="wish-box">
+    <h3 style="font-family:'Caveat',cursive;font-size:28px">✨ Your wish is sealed ✨</h3>
+    <p style="margin-top:8px">I wished for your happiness, your peace, and all the good things you deserve this year. I hope all your wishes come true, Angela.</p>
+  </div>
+  <div id="afterBlow" style="display:none">
+    <p style="font-size:22px;margin:10px 0">Yay! 🎉 May dalawa pa akong surprise sa'yo:</p>
+    <button class="btn pink" onclick="showSection('memories')">📸 Our Memories</button>
+    <button class="btn" onclick="showSection('message')">💌 My Message For You</button>
+  </div>
+
+  <div id="memories" class="section">
+    <h3 style="font-family:'Caveat',cursive;font-size:30px;text-align:center">Our Memories 📸</h3>
+    <p style="text-align:center;font-size:15px;opacity:.7">Every moment with you is my favorite.</p>
+    <div class="gallery">
+      <img src="pic1.jpg" alt="Us 1">
+      <img src="pic2.jpg" alt="Us 2">
+      <img src="pic3.jpg" alt="Us 3">
+      <img src="pic4.jpg" alt="Us 4">
+      <video class="full" controls src="our-video.mp4" playsinline></video>
+    </div>
+    <p style="text-align:center;margin-top:12px">I miss us. I miss you. 🥺</p>
+    <div style="text-align:center"><button class="close" onclick="hideSection('memories')">Close</button></div>
+  </div>
+
+  <div id="message" class="section">
+    <h3 style="font-family:'Caveat',cursive;font-size:30px;text-align:center">For Angela 💌</h3>
+    <div class="letter" style="margin-top:12px">
+      <p>Today is all about celebrating you — your kindness, your strength, your growth, and all the little things that make you you.</p>
+      <p>Before anything else, I want to say I'm sorry. I'm sorry for all the mistakes I made, for the times I hurt you, for the words I said that I shouldn't have said, and for the times I failed to understand you. I'm sorry for the pain I caused you, and I truly regret all of it.</p>
+      <p>You didn't deserve to be hurt. You deserved to be loved, respected, and taken care of, and I'm sorry if I failed to do that.</p>
+      <p>Thank you for being a part of my life. Thank you for your patience, your love, and all the memories we shared. Even though we didn't end up together, I will always be grateful for you.</p>
+      <p>On your birthday, I just wish you nothing but happiness. I hope this new year brings you peace, healing, love, and all the good things you deserve. I hope you smile more, worry less, and feel truly loved.</p>
+      <p>I hope one day you can forgive me, not for me, but for your own peace. And even if we never talk again, I will always wish the best for you.</p>
+      <p>Once again, happy birthday! I hope this day marks the beginning of one of your best years yet. Enjoy your day, you deserve to be celebrated! 🎉</p>
+      <p style="text-align:right">- from someone who still cares</p>
+    </div>
+    <div style="text-align:center"><button class="close" onclick="hideSection('message')">Close</button></div>
+  </div>
+  <div style="margin-top:15px"><button class="btn outline" onclick="goPage(1)">← back to envelope</button></div>
+</div>
+
+<script>
+function goPage(n){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('p'+n).style.display=n==1?'flex':'block';if(n==2) celebrate();}
+function blow(){document.getElementById('flame').classList.add('off');document.getElementById('smoke').style.display='block';document.getElementById('blowText').innerText='You did it! ✨ Your wish is granted!';document.getElementById('wish').classList.add('show');document.getElementById('afterBlow').style.display='block';celebrate();setTimeout(()=>document.getElementById('smoke').style.display='none',2000);}
+function showSection(id){document.getElementById(id).classList.add('show');document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function hideSection(id){document.getElementById(id).classList.remove('show')}
+function celebrate(){for(let i=0;i<70;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff6b81','#ffd166','#fff','#ff9ff3','#55efc4'][Math.floor(Math.random()*5)];c.style.animationDuration=(Math.random()*2+2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4000);}}
+</script>
+</body>
+</html>
